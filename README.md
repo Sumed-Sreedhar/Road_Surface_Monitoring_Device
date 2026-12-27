@@ -1,16 +1,5 @@
 <div align="center">
 
-<!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE 1 — BANNER                                            ║
-  ║  File: docs/images/banner.png                                ║
-  ║  Suggested size: 1280 × 400 px                               ║
-  ║  Use Canva / Figma to make a dark-themed banner with the     ║
-  ║  project name, a road icon, and your institution name.       ║
-  ╚══════════════════════════════════════════════════════════════╝
--->
-![Banner](docs/images/banner.png)
-
 #  Road Condition Monitoring System
 
 **A vehicle-mounted embedded sensing platform that autonomously detects road anomalies,
@@ -18,17 +7,8 @@ geo-tags them with real-time GPS, and streams telemetry to a live web dashboard.
 
 <br>
 
-[![STM32](https://img.shields.io/badge/MCU-STM32F446RE-03234B?style=for-the-badge&logo=stmicroelectronics&logoColor=white)](https://www.st.com/)
-[![ESP32](https://img.shields.io/badge/Wireless-ESP32--S3-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
-[![C](https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white)](https://en.wikipedia.org/wiki/C_(programming_language))
-[![Python](https://img.shields.io/badge/Backend-Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Arduino](https://img.shields.io/badge/ESP32_Firmware-Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white)](https://arduino.cc)
-
-[![IMU](https://img.shields.io/badge/IMU-LSM6DS3-blueviolet?style=flat-square)](https://www.st.com/en/mems-and-sensors/lsm6ds3.html)
-[![GPS](https://img.shields.io/badge/GPS-NEO--6M-brightgreen?style=flat-square)](https://www.u-blox.com/)
-[![Ultrasonic](https://img.shields.io/badge/Ultrasonic-HC--SR04-orange?style=flat-square)](https://components101.com/sensors/ultrasound-sensor-hc-sr04)
-[![Platform](https://img.shields.io/badge/Platform-RC_Vehicle-yellow?style=flat-square)]()
-[![Status](https://img.shields.io/badge/Status-Functional_Prototype-4dd599?style=flat-square)]()
+**Stack:** `STM32F446RE` · `ESP32-S3` · `C` · `Python` · `Arduino`  
+**Sensors:** `LSM6DS3` (IMU) · `NEO-6M` (GPS) · `HC-SR04` (Ultrasonic) · **Status:** Functional Prototype
 
 </div>
 
@@ -75,33 +55,11 @@ The **STM32F446RE microcontroller** fuses data from an **IMU**, **ultrasonic ran
 
 ##  Live Dashboard Preview
 
-<!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE 2 — DASHBOARD SCREENSHOT                             ║
-  ║  File: docs/images/dashboard.png                            ║
-  ║  Suggested size: 1280 × 720 px                              ║
-  ║  Take a full-page screenshot of the running dashboard with   ║
-  ║  some events already plotted on the map.                     ║
-  ╚══════════════════════════════════════════════════════════════╝
--->
-![Dashboard](docs/images/dashboard.png)
-
 > Real-time Leaflet.js map showing pothole (🔴) and rough road (🟠) events, with per-event shock magnitude, GPS coordinates, and timestamp.
 
 ---
 
 ##  System Architecture
-
-<!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE 3 — SYSTEM ARCHITECTURE DIAGRAM                      ║
-  ║  File: docs/images/architecture.png                         ║
-  ║  Suggested size: 1400 × 600 px                              ║
-  ║  Use draw.io / Excalidraw to recreate the ASCII diagram      ║
-  ║  below as a clean block diagram with icons for each node.    ║
-  ╚══════════════════════════════════════════════════════════════╝
--->
-![Architecture Diagram](docs/images/architecture.png)
 
 ```
   ┌──────────────┐  I²C    ┌───────────────────────────────────────────────────┐
@@ -122,17 +80,6 @@ Data flows from raw sensor readings all the way to a browser-rendered map in und
 ---
 
 ##  Hardware Platform
-
-<!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE 4 — HARDWARE / RC CAR PHOTO                           ║
-  ║  File: docs/images/hardware.png                              ║
-  ║  Suggested size: 1200 × 800 px                               ║
-  ║  A well-lit photo of the RC car with components labelled.    ║
-  ║  Use Canva or GIMP to add callout labels over the photo.     ║
-  ╚══════════════════════════════════════════════════════════════╝
--->
-![Hardware Platform](docs/images/hardware.png)
 
 ### Processing Nodes
 
@@ -160,17 +107,6 @@ Data flows from raw sensor readings all the way to a browser-rendered map in und
 | Wi-Fi | ESP32 ↔ Backend | HTTP POST (JSON telemetry) |
 | BLE | Phone ↔ ESP32 | RC vehicle real-time control |
 
-<!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE 5 — WIRING / PINOUT DIAGRAM                           ║
-  ║  File: docs/images/wiring.png                                ║
-  ║  Suggested size: 1200 × 900 px                               ║
-  ║  Use Fritzing or draw.io to draw the wiring between the      ║
-  ║  STM32, ESP32, sensors, and motor driver.                    ║
-  ╚══════════════════════════════════════════════════════════════╝
--->
-![Wiring Diagram](docs/images/wiring.png)
-
 ---
 
 ##  Sensor Subsystems
@@ -194,17 +130,6 @@ Raw Accelerometer Output (x, y, z)
             ▼  threshold comparison
     Road Event Trigger  ──►  Pothole / Rough Road
 ```
-
-<!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE 6 — IMU SIGNAL WAVEFORM                               ║
-  ║  File: docs/images/imu-signal.png                            ║
-  ║  Suggested size: 1200 × 500 px                               ║
-  ║  Use Arduino Serial Plotter or Matplotlib to plot the raw    ║
-  ║  vs filtered IMU signal with a pothole event highlighted.    ║
-  ╚══════════════════════════════════════════════════════════════╝
--->
-![IMU Signal Plot](docs/images/imu-signal.png)
 
 **Implemented:** I²C init & WHO_AM_I validation · ODR & full-scale configuration · gravity estimation · low-pass filtering · vertical shock extraction · real-time interrupt processing
 
@@ -260,17 +185,6 @@ UART3 RX Interrupt  ──►  Ring Buffer  (producer — ISR context)
           UTC Time          Lat / Lon           Altitude
          Fix Quality     Satellite Count
 ```
-
-<!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE 7 — GPS MAP TRACK                                     ║
-  ║  File: docs/images/gps-track.png                             ║
-  ║  Suggested size: 1200 × 700 px                               ║
-  ║  Screenshot of the dashboard after a full test run with      ║
-  ║  a visible GPS track of the vehicle route plotted on the map ║
-  ╚══════════════════════════════════════════════════════════════╝
--->
-![GPS Track](docs/images/gps-track.png)
 
 **Implemented:** UART interrupt handling · circular ring buffer · stream-based NMEA reconstruction · GPGGA sentence parsing · UTC time, lat/lon, altitude, fix quality, satellite count
 
@@ -351,17 +265,6 @@ Content-Type: application/json
 ---
 
 ##  Web Dashboard & Backend
-
-<!--
-  ╔══════════════════════════════════════════════════════════════╗
-  ║  IMAGE 8 — DASHBOARD DETAIL / GIF                            ║
-  ║  File: docs/images/dashboard-detail.gif  (or .png)           ║
-  ║  Suggested size: 1280 × 720 px                               ║
-  ║  Record a short screen capture (GIF via ScreenToGif /        ║
-  ║  Kap) showing a new event appearing live on the map.         ║
-  ╚══════════════════════════════════════════════════════════════╝
--->
-![Dashboard Detail](docs/images/dashboard-detail.gif)
 
 The Python backend (`server.py`) exposes a minimal REST API:
 
